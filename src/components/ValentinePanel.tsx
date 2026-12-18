@@ -31,12 +31,14 @@ const ValentinePanel = ({ isOpen, onClose, backgroundAudioRef }: ValentinePanelP
   const [showPerfume, setShowPerfume] = useState(false);
   const [showConfession, setShowConfession] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const backgroundWasPlaying = useRef(false);
 
   // Audio: play on open, stop on close; pause/resume background music
   useEffect(() => {
     if (isOpen) {
       // Pause background music
       if (backgroundAudioRef?.current) {
+        backgroundWasPlaying.current = !backgroundAudioRef.current.paused;
         backgroundAudioRef.current.pause();
       }
 
@@ -72,7 +74,7 @@ const ValentinePanel = ({ isOpen, onClose, backgroundAudioRef }: ValentinePanelP
       }
 
       // Resume background music
-      if (backgroundAudioRef?.current && backgroundAudioRef.current.paused) {
+      if (backgroundWasPlaying.current && backgroundAudioRef?.current && backgroundAudioRef.current.paused) {
         let vol = 0;
         backgroundAudioRef.current.play().catch(() => {});
         const fadeIn = setInterval(() => {

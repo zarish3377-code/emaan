@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import sweaterImage from "@/assets/sweater.png";
 import FloatingTulip from "./FloatingTulip";
 import FloatingText from "./FloatingText";
+import handWarmers from "@/assets/anniversary-2026/hand-warmers-2026.png.asset.json";
+
+interface SweaterSectionProps {
+  edition: 2025 | 2026;
+}
 
 const floatingTexts = [
   "I am here always.",
@@ -12,7 +17,7 @@ const floatingTexts = [
   "I am here for you.",
 ];
 
-const SweaterSection = () => {
+const SweaterSection = ({ edition }: SweaterSectionProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -85,8 +90,8 @@ const SweaterSection = () => {
           }`}
         >
           <img
-            src={sweaterImage}
-            alt="A cozy sweater made with love"
+            src={edition === 2026 ? handWarmers.url : sweaterImage}
+            alt={edition === 2026 ? "Hand warmers with floral embroidery" : "A cozy sweater made with love"}
             className="mx-auto max-w-xs rounded-3xl shadow-soft md:max-w-md lg:max-w-lg"
           />
         </div>
@@ -97,7 +102,7 @@ const SweaterSection = () => {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          here's your sweater, love
+          {edition === 2026 ? "here is your hand warmers mi love" : "here's your sweater love"}
         </h2>
 
         <p

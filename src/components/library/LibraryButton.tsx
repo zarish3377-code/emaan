@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import LibraryModal from "./LibraryModal";
 import { useHomeMode } from "@/home-mode/useHomeMode";
 import { useAnyPanelOpen, useRegisterPanel } from "@/lib/uiPanelState";
 
-const LibraryButton = () => {
+const LibraryButton = ({ trigger }: { trigger?: (open: () => void) => ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { isActive: homeActive } = useHomeMode();
   const anyPanelOpen = useAnyPanelOpen();
@@ -14,7 +14,7 @@ const LibraryButton = () => {
 
   return (
     <>
-      <button
+      {trigger ? trigger(() => setIsOpen(true)) : <button
         onClick={() => setIsOpen(true)}
         className="lib-btn"
         style={{
@@ -48,7 +48,7 @@ const LibraryButton = () => {
         }}
       >
         📚 Your Lil Library 🌷
-      </button>
+      </button>}
       {isOpen && <LibraryModal onClose={() => setIsOpen(false)} />}
     </>
   );

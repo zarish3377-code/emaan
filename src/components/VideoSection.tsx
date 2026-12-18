@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import FloatingTulip from "./FloatingTulip";
 import FloatingText from "./FloatingText";
+import endingVideo2026 from "@/assets/anniversary-2026/mi-love-ending-2026.mp4.asset.json";
+
+interface VideoSectionProps {
+  edition: 2025 | 2026;
+}
 
 const floatingTexts = [
   "You're safe with me.",
@@ -10,7 +15,7 @@ const floatingTexts = [
   "You're stronger than you know.",
 ];
 
-const VideoSection = () => {
+const VideoSection = ({ edition }: VideoSectionProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -96,7 +101,7 @@ const VideoSection = () => {
               className="h-auto w-full"
               poster=""
             >
-              <source src="/videos/final_video.mp4" type="video/mp4" />
+              <source key={edition} src={edition === 2026 ? endingVideo2026.url : "/videos/final_video.mp4"} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>

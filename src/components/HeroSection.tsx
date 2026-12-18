@@ -5,9 +5,10 @@ import tulipBackground from "@/assets/tulip_background.jpg";
 
 interface HeroSectionProps {
   scrollProgress: number;
+  edition: 2025 | 2026;
 }
 
-const HeroSection = ({ scrollProgress }: HeroSectionProps) => {
+const HeroSection = ({ scrollProgress, edition }: HeroSectionProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -121,7 +122,7 @@ const HeroSection = ({ scrollProgress }: HeroSectionProps) => {
           </div>
           
           <h1 className="font-display text-5xl font-bold tracking-wider text-foreground text-glow-pink md:text-7xl lg:text-9xl">
-            FOR LOVE
+            {edition === 2026 ? "FOR MI LOVE" : "FOR LOVE"}
           </h1>
           
           {/* Right side tulips - filled/stacked */}
@@ -161,6 +162,9 @@ const HeroSection = ({ scrollProgress }: HeroSectionProps) => {
         >
           🌸 my heart is yours 🌸
         </p>
+        <p className="absolute left-[12%] top-[42%] hidden animate-float font-body text-sm italic text-foreground/60 md:block">my favorite place is beside you</p>
+        <p className="absolute right-[12%] top-[55%] hidden animate-float font-body text-sm italic text-foreground/60 md:block" style={{ animationDelay: "1.7s" }}>always, in every little way</p>
+        <p className="absolute bottom-[34%] left-[18%] hidden animate-float font-body text-sm italic text-foreground/60 lg:block" style={{ animationDelay: "2.5s" }}>you make ordinary days shine</p>
 
         {/* Scroll indicator */}
         <div
